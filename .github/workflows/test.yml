@@ -1,10 +1,12 @@
-name: Test Pipeline
+name: Trigger  Test Pipeline
 
 on:
   push:
     branches:
       - test
-
+  pull_request:
+    branches:
+      - test
 jobs:
   integration:
     runs-on: ubuntu-latest
