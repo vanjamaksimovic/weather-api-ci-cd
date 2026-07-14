@@ -24,4 +24,4 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t weather-api:test-${{ github.run_number }} .
+          docker build -t weather-api:test-v1.0 .
