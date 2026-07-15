@@ -1,4 +1,4 @@
-name: Trigger  Test Pipeline
+name: Test Pipeline
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
   pull_request:
     branches:
       - test
+
 jobs:
   integration:
     runs-on: ubuntu-latest
@@ -22,6 +23,10 @@ jobs:
 
       - run: npm test
 
-      - name: Build Docker image
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN2 }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+      - name: Build and Push Docker image
         run: |
-          docker build -t weather-api:test-v1.0 .
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/weather-api:test-${{ github.run_number }} .
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/weather-api:test-${{ github.run_number }}
