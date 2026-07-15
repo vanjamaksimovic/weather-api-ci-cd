@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - test
+  pull_request:
+    branches:
+      - test
 
 jobs:
   integration:
@@ -20,6 +23,10 @@ jobs:
 
       - run: npm test
 
-      - name: Build Docker image
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN2 }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+      - name: Build and Push Docker image
         run: |
-          docker build -t weather-api:test-${{ github.run_number }} .
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/weather-api:test-${{ github.run_number }} .
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/weather-api:test-${{ github.run_number }}
